@@ -1,9 +1,9 @@
 {
   "name": "@fabianrguez/calendar-react",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Customizable event calendar (month, week, day, agenda) for React, styled with Tailwind CSS v4",
   "license": "MIT",
-  "author": "Fabi\u00e1n Rodr\u00edguez",
+  "author": "Fabián Rodríguez",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/fabianrguez/calendar.git",
@@ -46,7 +46,7 @@
     "react-dom": ">=18"
   },
   "dependencies": {
-    "@fabianrguez/calendar-core": "^0.1.0",
+    "@fabianrguez/calendar-core": "^0.2.0",
     "tailwind-merge": "^3.0.0"
   },
   "devDependencies": {
