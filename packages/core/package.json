@@ -1,0 +1,75 @@
+{
+  "name": "@fabianrguez/calendar-core",
+  "version": "0.1.0",
+  "description": "Framework-agnostic event calendar state, date logic and layout",
+  "license": "MIT",
+  "author": "Fabi\u00e1n Rodr\u00edguez",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fabianrguez/calendar.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/fabianrguez/calendar#readme",
+  "bugs": {
+    "url": "https://github.com/fabianrguez/calendar/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./dates": {
+      "types": "./dist/dates.d.ts",
+      "import": "./dist/dates.js"
+    },
+    "./recurrence": {
+      "types": "./dist/recurrence.d.ts",
+      "import": "./dist/recurrence.js"
+    },
+    "./ics": {
+      "types": "./dist/ics.d.ts",
+      "import": "./dist/ics.js"
+    },
+    "./storage": {
+      "types": "./dist/storage.d.ts",
+      "import": "./dist/storage.js"
+    },
+    "./store": {
+      "types": "./dist/store.d.ts",
+      "import": "./dist/store.js"
+    },
+    "./labels": {
+      "types": "./dist/labels.d.ts",
+      "import": "./dist/labels.js"
+    },
+    "./business-hours": {
+      "types": "./dist/business-hours.d.ts",
+      "import": "./dist/business-hours.js"
+    },
+    "./layout": {
+      "types": "./dist/state.d.ts",
+      "import": "./dist/layout.js"
+    }
+  },
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "jsdom": "^25.0.1",
+    "typescript": "^5.7.0",
+    "vite": "^6.0.0",
+    "vitest": "^3.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

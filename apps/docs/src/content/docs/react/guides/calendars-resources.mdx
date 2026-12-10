@@ -1,0 +1,50 @@
+---
+title: Calendars and resources
+description: Event layers and resource timeline.
+---
+
+import Demo from "../../../../components/live-demo.astro";
+
+## Calendars (layers)
+
+Group events into layers that can be shown or hidden:
+
+```tsx
+<Calendar
+  calendars={[
+    { id: "work", label: "Work", color: "#2563eb" },
+    { id: "home", label: "Personal", color: "#16a34a", visible: false },
+  ]}
+  defaultEvents={[{ id: "1", title: "Daily", start, end, calendarId: "work" }]}
+  onCalendarVisibilityChange={(id, visible) => save(id, visible)}
+/>;
+```
+
+A list of checkboxes appears above the view (`calendarList={false}` hides it, for example if you render your own sidebar). An event's color is its own or, if it has none, that of its calendar. The form includes a calendar selector.
+
+## Resources and timeline
+
+Passing `resources` enables the `timeline` view: **one day, one row per resource and the hours as columns**. It works for rooms, people, machines…
+
+```tsx
+<Calendar
+  resources={[
+    { id: "room-1", title: "Atlantic Room", subtitle: "12 people", color: "#2563eb" },
+    { id: "room-2", title: "Cantabrian Room", subtitle: "6 people" },
+  ]}
+  defaultView="timeline"
+  timelineHourWidth={96}
+  defaultEvents={[{ id: "1", title: "Daily", start, end, resourceId: "room-1" }]}
+/>;
+```
+
+- Events without a `resourceId` (or with an unknown one) go to the **Unassigned** row.
+- Overlapping events are stacked in lanes.
+- Dragging an event to another row changes its `resourceId`; with the keyboard, **Alt + ↑/↓**.
+- Selecting a slot in a row delivers `resourceId` in `onSlotSelect` and suggests it in the form.
+- `timelineHourWidth` (80 by default) sets the width of each hour; the area scrolls horizontally.
+- If you pass `views` explicitly, include `"timeline"` to offer it.
+
+## Live example
+
+<Demo lang="en" name="resources" />

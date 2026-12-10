@@ -1,0 +1,37 @@
+/* shadcn/ui look: remap the palette the component uses to shadcn-style tokens (zinc). */
+.shadcn {
+  --calendar-surface: #fff;
+  --color-white: #fff;
+  --color-slate-50: oklch(0.985 0 0);
+  --color-slate-100: oklch(0.967 0.001 286);
+  --color-slate-200: oklch(0.92 0.004 286);
+  --color-slate-300: oklch(0.871 0.006 286);
+  --color-slate-400: oklch(0.705 0.015 286);
+  --color-slate-500: oklch(0.552 0.016 286);
+  --color-slate-700: oklch(0.37 0.013 286);
+  --color-slate-800: oklch(0.141 0.005 286);
+  --color-blue-600: oklch(0.21 0.006 286);
+  --color-blue-700: oklch(0.274 0.006 286);
+  --color-blue-50: oklch(0.967 0.001 286);
+  --color-blue-300: oklch(0.705 0.015 286);
+}
+.shadcn.dark {
+  color-scheme: dark;
+  --calendar-surface: oklch(0.141 0.005 286);
+  --color-white: oklch(0.141 0.005 286);
+  --color-slate-50: oklch(0.21 0.006 286);
+  --color-slate-100: oklch(0.274 0.006 286);
+  --color-slate-200: oklch(0.274 0.006 286);
+  --color-slate-300: oklch(0.37 0.013 286);
+  --color-slate-400: oklch(0.552 0.016 286);
+  --color-slate-500: oklch(0.705 0.015 286);
+  --color-slate-700: oklch(0.92 0.004 286);
+  --color-slate-800: oklch(0.985 0 0);
+  --color-blue-600: oklch(0.985 0 0);
+  --color-blue-700: oklch(0.92 0.004 286);
+  --color-blue-50: oklch(0.274 0.006 286);
+  --color-blue-300: oklch(0.37 0.013 286);
+}
+/* text-white on the primary (inverted in dark mode) must stay readable */
+.shadcn .bg-blue-600 { color: oklch(0.985 0 0); }
+.shadcn.dark .bg-blue-600 { color: oklch(0.21 0.006 286); }

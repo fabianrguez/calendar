@@ -1,0 +1,108 @@
+---
+title: Views and navigation
+description: Available views, business hours and jumping straight to a date.
+---
+
+import Demo from "../../../../components/live-demo.astro";
+
+## Views
+
+| View       | Description                                                          |
+| ---------- | -------------------------------------------------------------------- |
+| `month`    | Monthly grid with multi-day bars.                                    |
+| `week`     | 7-day time grid.                                                     |
+| `day`      | Single-day time grid.                                                |
+| `agenda`   | List of the next `agendaDays` days.                                  |
+| `days`     | N days from the current date (`dayCount`, 3 by default). Optional.   |
+| `year`     | Twelve mini months. Optional.                                        |
+| `timeline` | One day with a row per resource. Appears when passing `resources`.   |
+
+By default `month`, `week`, `day` and `agenda` are offered. Choose views with `views`:
+
+```tsx
+<Calendar views={["month", "week", "days", "year"]} defaultView="week" />;
+```
+
+The view and date can be controlled (`view` / `date`) or not (`defaultView` / `defaultDate`), with `onViewChange` and `onDateChange`.
+
+## Custom views
+
+Add your own view with `customViews` (keyed by id) and list its id in `views`. You define what it shows (`range`), how it navigates (`navigate`), an optional `title` and what it renders:
+
+```tsx
+import { addDays, Calendar, type CustomView, startOfWeek } from "@fabianrguez/calendar-react";
+
+const board: CustomView = {
+  label: "Board",
+  range: (date, { weekStartsOn }) => {
+    const start = startOfWeek(date, weekStartsOn);
+
+    return { start, end: addDays(start, 7) };
+  },
+  navigate: (date, direction) => addDays(date, 7 * direction),
+  render: ({ events, range, colorOf, clickEvent, selectSlot }) => (
+    <ul>
+      {events.map((e) => (
+        <li key={e.id} onClick={(ev) => clickEvent(e, ev.currentTarget)}>
+          {e.title}
+        </li>
+      ))}
+    </ul>
+  ),
+};
+
+<Calendar customViews={{ board }} views={["month", "board"]} defaultView="board" />;
+```
+
+The toolbar, `onRangeChange`, recurrence expansion, hidden calendars, `view` / `onViewChange` and swipe navigation work with it like with the built-in views. `render` receives `events` (recurrences expanded, only those overlapping `range`), `range`, `date`, `locale`, `weekStartsOn`, `labels`, `classNames`, `colorOf`, `setDate`, `setView`, `clickEvent` (opens the popover or form) and `selectSlot` (starts the new-event flow). Drag and drop is not provided in custom views.
+
+<Demo lang="en" name="customview" />
+
+## Visible range
+
+`onRangeChange({ start, end, view })` fires when the visible range changes (`end` exclusive). Use it to fetch events by range with any data library (TanStack Query, SWR…) and pass them through `events`:
+
+```tsx
+const [range, setRange] = useState<{ start: Date; end: Date }>();
+const { data = [] } = useQuery({
+  queryKey: ["events", range],
+  queryFn: () => fetchEvents(range!),
+  enabled: !!range,
+});
+
+<Calendar events={data} onRangeChange={setRange} />;
+```
+
+## Direct navigation
+
+Clicking the toolbar title opens a picker to jump to any **year, month, ISO week or date**. Disable it with `datePicker={false}`. In custom toolbars, just call `setDate`; `dateOfWeek(year, week)` is exported.
+
+## Business hours
+
+```tsx
+<Calendar
+  businessHours={[
+    { daysOfWeek: [1, 2, 3, 4], startTime: "09:00", endTime: "18:00" },
+    { daysOfWeek: [5], startTime: "09:00", endTime: "14:00" },
+  ]}
+  constrainToBusinessHours
+/>;
+```
+
+`businessHours={true}` is equivalent to Monday–Friday from 9 to 17. Closed time is shaded (`classNames.nonBusinessHours`; in the month view, cells carry `data-non-business`). `constrainToBusinessHours` rejects selections, moves and resizes outside the hours.
+
+## Hiding days
+
+`weekends={false}` or `hiddenDays={[0, 6]}` hide days of the week. `weekNumbers` shows ISO weeks.
+
+## Time grid
+
+`dayStartHour`, `dayEndHour`, `hourHeight`, `slotMinutes`, `scrollToHour` and `timeGridHeight` adjust the week and day views. `maxEventsPerDay` limits the visible events in a month cell; the rest go to "+N more" (`moreLinkAction`: `"popover"` or `"day"`).
+
+## Event popover
+
+`popover` opens a detail popover (Edit / Delete) when an event is clicked. Replace it with `renderEventPopover`.
+
+## Live example
+
+<Demo lang="en" name="business" />

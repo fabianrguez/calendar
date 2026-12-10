@@ -1,0 +1,23 @@
+{
+  "name": "calendar-root",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w demo",
+    "build": "npm run build -w @fabianrguez/calendar-core && npm run build -w @fabianrguez/calendar-react && npm run build -w demo",
+    "test": "npm run test -w @fabianrguez/calendar-core && npm run test -w @fabianrguez/calendar-react",
+    "docs:dev": "npm run dev -w docs",
+    "docs:build": "npm run build -w docs",
+    "build:packages": "npm run build -w @fabianrguez/calendar-core && npm run build -w @fabianrguez/calendar-react",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write ."
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.9",
+    "axe-core": "^4.14.1"
+  }
+}

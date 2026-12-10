@@ -1,0 +1,128 @@
+---
+title: Ejemplos
+description: Ejemplos en vivo de la aplicación demo.
+---
+
+import Demo from "../../../../components/live-demo.astro";
+
+Todos los ejemplos son interactivos: arrastra, redimensiona, crea y edita eventos. Su código está en `apps/demo/src/examples`. Ejecuta `npm run dev` para verlos todos en una sola página.
+
+## Por defecto
+
+Modo controlado con exportar/importar `.ics`, deshacer/rehacer e imprimir.
+
+<Demo lang="es" name="default" />
+
+## Recursos y capas
+
+Cronograma de salas, capas de calendario, deshacer, imprimir y vista de agenda en móvil.
+
+<Demo lang="es" name="resources" />
+
+## Horario laboral y vistas
+
+Parada de comida, fines de semana ocultos, semanas ISO, vistas año y N días, popovers.
+
+<Demo lang="es" name="business" />
+
+## shadcn/ui (claro y oscuro)
+
+Remapeando variables CSS y `classNames`, sin tocar el componente.
+
+<Demo lang="es" name="shadcn" />
+
+## Estilo Apple
+
+`renderToolbar`, `renderDayHeader` y `classNames`.
+
+<Demo lang="es" name="apple" />
+
+## Estilo Google
+
+Controlado (`events`, `date`, `view`), con mini mes y filtros de calendario.
+
+<Demo lang="es" name="google" />
+
+## Estilo Notion
+
+Un aspecto minimalista construido con `classNames`.
+
+<Demo lang="es" name="notion" />
+
+## Estilo Outlook
+
+Barra lateral de filtros y horario laboral.
+
+<Demo lang="es" name="outlook" />
+
+## Calendario editorial
+
+`renderEvent` junto con `renderEventPopover`.
+
+<Demo lang="es" name="editorial" />
+
+## Heatmap de hábitos
+
+Vista año con `data-count` en cada día.
+
+<Demo lang="es" name="heatmap" />
+
+## Retro / neobrutalista
+
+Bordes gruesos, sombras duras y tipografía monoespaciada solo con `classNames` y `renderToolbar`.
+
+<Demo lang="es" name="retro" />
+
+## Calendario deportivo
+
+Partidos con escudos y marcador; `renderEvent` distinto en mes y agenda; popover tipo «match center».
+
+<Demo lang="es" name="sports" />
+
+## Modal propio
+
+Panel lateral propio con `renderEventForm`, incluido el selector de ámbito de recurrencia.
+
+<Demo lang="es" name="modal" />
+
+## Render props
+
+`renderEvent`, `renderEmpty` y `classNames` propios.
+
+<Demo lang="es" name="custom" />
+
+## Reservas
+
+Selector de disponibilidad de solo lectura con `onSlotSelect`.
+
+<Demo lang="es" name="booking" />
+
+## Widget agenda
+
+Solo agenda, sin barra de herramientas.
+
+<Demo lang="es" name="widget" />
+
+## Store y deshacer
+
+Cambia eventos desde fuera del calendario con `useCalendarStore`, con deshacer/rehacer y `getEventsInRange`.
+
+<Demo lang="es" name="store" />
+
+## Cancelar o confirmar un movimiento
+
+`onEventMove` puede devolver `false` o una promesa: el cambio se revierte si resuelve a `false`.
+
+<Demo lang="es" name="confirm" />
+
+## Datos tipados y tema
+
+`Calendar<Ticket>` tipa `event.data`; el aspecto sale de las variables CSS `--cal-*`.
+
+<Demo lang="es" name="typed" />
+
+## Vista propia
+
+Un tablero de semana laboral creado con `customViews`.
+
+<Demo lang="es" name="customview" />

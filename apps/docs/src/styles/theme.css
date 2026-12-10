@@ -1,0 +1,328 @@
+@import "@fontsource-variable/schibsted-grotesk";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+/*
+ * Theme: a printed planner. Ink on cool paper, 1px rules, one small radius, and a highlighter yellow
+ * that marks what is active, the way you would mark a day on a wall calendar.
+ */
+:root {
+  --sl-font: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --sl-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sl-content-width: 64rem;
+  --sl-text-h1: 2.75rem;
+  --radius: 4px;
+  --mark: #ffe14d;
+  --on-mark: #0e1b2c;
+}
+
+:root[data-theme="light"] {
+  --sl-color-accent-low: #fff4b0;
+  --sl-color-accent: #1a3fd0;
+  --sl-color-accent-high: #1a3fd0;
+  --sl-color-white: #0e1b2c;
+  --sl-color-gray-1: #1b2a3f;
+  --sl-color-gray-2: #34445a;
+  --sl-color-gray-3: #55657b;
+  --sl-color-gray-4: #8a97a8;
+  --sl-color-gray-5: #d5dae1;
+  --sl-color-gray-6: #e6eaef;
+  --sl-color-gray-7: #eef1f4;
+  --sl-color-black: #f4f6f8;
+  --grid: #d5dae1;
+}
+
+:root[data-theme="dark"] {
+  --sl-color-accent-low: #3a3410;
+  --sl-color-accent: #ffe14d;
+  --sl-color-accent-high: #ffe14d;
+  --sl-color-white: #f4f6f8;
+  --sl-color-gray-1: #dde3ea;
+  --sl-color-gray-2: #b4bfcc;
+  --sl-color-gray-3: #8794a6;
+  --sl-color-gray-4: #4d5c70;
+  --sl-color-gray-5: #28364a;
+  --sl-color-gray-6: #172336;
+  --sl-color-gray-7: #121c2c;
+  --sl-color-black: #0d1522;
+  --grid: #213047;
+}
+
+/* Header and titles: flat, with a rule instead of blur */
+header.header {
+  background: var(--sl-color-black);
+  border-bottom: 1px solid var(--sl-color-hairline);
+}
+
+.site-title {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.sl-markdown-content :is(h1, h2, h3):not(:where(.not-content *)),
+h1#_top {
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+h1#_top {
+  letter-spacing: -0.035em;
+  font-weight: 800;
+}
+
+.sl-markdown-content .sl-heading-wrapper.level-h2 {
+  display: block;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--sl-color-hairline);
+}
+
+/* Links: ink with a marker underline */
+.sl-markdown-content a:not(.sl-link-button, .btn, .card a) {
+  color: var(--sl-color-white);
+  text-decoration: none;
+  background: linear-gradient(var(--mark), var(--mark)) 0 100% / 100% 0.18em no-repeat;
+  transition: background-size 0.12s ease;
+}
+
+.sl-markdown-content a:not(.sl-link-button, .btn):hover {
+  background-size: 100% 100%;
+  color: var(--on-mark);
+}
+
+::selection {
+  background: var(--mark);
+  color: var(--on-mark);
+}
+
+/* Buttons */
+.sl-link-button {
+  border-radius: var(--radius);
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.sl-link-button.primary {
+  background: var(--mark);
+  border-color: var(--on-mark);
+  color: var(--on-mark);
+}
+
+.sl-link-button.primary:hover {
+  background: var(--sl-color-white);
+  color: var(--sl-color-black);
+}
+
+.sl-link-button.secondary {
+  border-color: var(--sl-color-white);
+  color: var(--sl-color-white);
+}
+
+/* Code, asides, tables */
+.expressive-code .frame,
+.expressive-code pre {
+  border-radius: var(--radius) !important;
+}
+
+.starlight-aside {
+  border-radius: var(--radius);
+  border-inline-start-width: 4px;
+}
+
+.sl-markdown-content table {
+  border-radius: 0;
+}
+
+.sl-markdown-content :not(pre) > code {
+  border-radius: 2px;
+  background: var(--sl-color-gray-6);
+  border: 1px solid var(--sl-color-hairline);
+  color: var(--sl-color-white);
+}
+
+/* Sidebar: the active page is marked like a day on the calendar */
+.sidebar-content a {
+  border-radius: var(--radius);
+}
+
+.sidebar-content a[aria-current="page"] {
+  background: var(--mark);
+  color: var(--on-mark);
+  font-weight: 600;
+}
+
+.sidebar-content summary {
+  font-weight: 600;
+}
+
+/* Topic switcher (starlight-sidebar-topics) */
+starlight-sidebar-topics ul {
+  gap: 0.25rem;
+}
+
+starlight-sidebar-topics a {
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  font-weight: 600;
+}
+
+starlight-sidebar-topics a[aria-current="true"] {
+  background: transparent;
+  border-color: var(--sl-color-white);
+}
+
+site-search button {
+  border-radius: var(--radius);
+}
+
+main:has(.landing) .content-panel:first-of-type {
+  display: none;
+}
+
+/* Landing */
+.landing {
+  --cell: 4.5rem;
+  max-width: 72rem;
+  margin-inline: auto;
+}
+
+.landing-hero {
+  position: relative;
+  padding: 4.5rem 0 3.5rem;
+  isolation: isolate;
+}
+
+/* The wall-calendar grid fades in from the right so the text sits on clean paper */
+.landing-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 -2rem 0 30%;
+  z-index: -1;
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: var(--cell) var(--cell);
+  mask-image: linear-gradient(to right, transparent, #000 70%);
+}
+
+.landing-hero h1 {
+  max-width: 13ch;
+  margin: 0;
+  font-size: clamp(2.75rem, 7vw, 5.25rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--sl-color-white);
+}
+
+.landing-hero .lead {
+  max-width: 34rem;
+  margin: 1.5rem 0 0;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: var(--sl-color-gray-2);
+}
+
+.landing-hero .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.landing .btn {
+  display: inline-block;
+  padding: 0.65rem 1.1rem;
+  border: 1px solid var(--sl-color-white);
+  border-radius: var(--radius);
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--sl-color-white);
+  background: none;
+}
+
+.landing .btn:hover {
+  background: var(--sl-color-white);
+  color: var(--sl-color-black);
+}
+
+.landing .btn.primary {
+  background: var(--mark);
+  border-color: var(--mark);
+  color: var(--on-mark);
+}
+
+.landing .btn.primary:hover {
+  background: var(--sl-color-white);
+  border-color: var(--sl-color-white);
+  color: var(--sl-color-black);
+}
+
+.landing .btn.quiet {
+  border-color: transparent;
+}
+
+.landing-hero .today-cell {
+  position: absolute;
+  right: calc(var(--cell) * 2 - 2rem);
+  top: calc(var(--cell) * 1);
+  width: var(--cell);
+  height: var(--cell);
+  background: var(--mark);
+  z-index: -1;
+}
+
+.landing-demo {
+  margin-top: 1.5rem;
+}
+
+.landing > h2 {
+  margin: 3.5rem 0 0;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+.rows {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--sl-color-white);
+}
+
+.rows > li {
+  display: grid;
+  grid-template-columns: minmax(9rem, 14rem) 1fr;
+  gap: 0.5rem 2rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--sl-color-hairline);
+}
+
+.rows > li > :first-child {
+  justify-self: start;
+  align-self: start;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.rows p {
+  margin: 0;
+  color: var(--sl-color-gray-2);
+  max-width: 60ch;
+}
+
+.rows code {
+  font-size: 0.85em;
+}
+
+@media (max-width: 40rem) {
+  .landing {
+    --cell: 3rem;
+  }
+
+  .rows > li {
+    grid-template-columns: 1fr;
+  }
+
+  .landing-hero .today-cell {
+    display: none;
+  }
+}

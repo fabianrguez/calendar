@@ -1,0 +1,51 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+  id-token: write # provenance
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    outputs:
+      releases_created: ${{ steps.rp.outputs.releases_created }}
+    steps:
+      - id: rp
+        uses: googleapis/release-please-action@v4
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+  publish:
+    needs: release-please
+    if: needs.release-please.outputs.releases_created == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      - name: Update npm (trusted publishing needs >= 11.5.1)
+        run: npm install -g npm@11
+      - run: npm ci
+      - run: npm test
+      - run: npm run build:packages
+      - name: Publish packages not yet on npm (core first)
+        # Autenticación por OIDC (Trusted Publishing): sin NPM_TOKEN; el provenance es automático
+        run: |
+          for p in core react; do
+            NAME=$(node -p "require('./packages/$p/package.json').name")
+            VER=$(node -p "require('./packages/$p/package.json').version")
+            if npm view "$NAME@$VER" version >/dev/null 2>&1; then
+              echo "$NAME@$VER already published, skipping"
+            else
+              npm publish -w "$NAME" --access public
+            fi
+          done

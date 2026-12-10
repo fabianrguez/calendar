@@ -1,0 +1,22 @@
+---
+import { Code } from "@astrojs/starlight/components";
+import { Demo as DemoIsland } from "./demo";
+import { type DemoName, files } from "./demo-files";
+
+interface Props {
+  name: DemoName;
+  lang?: "en" | "es";
+}
+
+const { name, lang = "en" } = Astro.props;
+const sources = import.meta.glob<string>("../../../demo/src/examples/*.tsx", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
+const code = sources[`../../../demo/src/examples/${files[name]}.tsx`] ?? "";
+---
+
+<DemoIsland client:only="react" name={name} lang={lang}>
+  <Code code={code} lang="tsx" title={`${files[name]}.tsx`} />
+</DemoIsland>

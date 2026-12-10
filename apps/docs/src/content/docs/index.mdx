@@ -1,0 +1,45 @@
+---
+title: An event calendar you control
+description: "Event calendar for React: customizable, with the logic separated from the UI."
+template: splash
+pageClass: landing-page
+---
+
+import { LandingCalendar } from "../../components/landing-calendar";
+
+<div class="landing">
+  <section class="landing-hero">
+    <span class="today-cell" aria-hidden="true"></span>
+    <h1>An event calendar you control</h1>
+    <p class="lead">Month, week, day, agenda, year and resource timeline views. You decide where the state lives.</p>
+    <div class="actions">
+      <a class="btn primary" href="/react/introduction/">Get started with React</a>
+      <a class="btn" href="/core/introduction/">Use the core</a>
+      <a class="btn quiet" href="/react/examples/">See more examples</a>
+    </div>
+  </section>
+
+  <div class="landing-demo">
+    <LandingCalendar client:only="react" lang="en" />
+  </div>
+
+  <h2>Pick your adapter</h2>
+  <ul class="rows">
+    <li>
+      <a href="/react/introduction/">React</a>
+      <p>The <code>&lt;Calendar /&gt;</code> component with drag, resize and range selection. Install <code>@fabianrguez/calendar-react</code>.</p>
+    </li>
+    <li>
+      <a href="/core/introduction/">Core</a>
+      <p>Dates, recurrence, layout, store and iCalendar with no UI. Install <code>@fabianrguez/calendar-core</code>.</p>
+    </li>
+  </ul>
+
+  <h2>What you get</h2>
+  <ul class="rows">
+    <li><span>Seven views</span><p>Month, week, day, N days, year, agenda and a resource timeline.</p></li>
+    <li><span>Drag and resize</span><p>With mouse, pen or touch, and with the keyboard too (Alt + arrows).</p></li>
+    <li><span>Your design</span><p>Per-slot <code>classNames</code>, render props and a CSS variable per event.</p></li>
+    <li><span>Logic without UI</span><p><code>calendar-core</code> holds dates, recurrence, store and iCalendar.</p></li>
+  </ul>
+</div>

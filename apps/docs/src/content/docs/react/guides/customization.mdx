@@ -1,0 +1,100 @@
+---
+title: Customization
+description: classNames, render props, CSS variables and animations.
+---
+
+import Demo from "../../../../components/live-demo.astro";
+
+## classNames
+
+Every part of the calendar is a _slot_. Your classes are merged with `tailwind-merge` and **win** over the defaults:
+
+```tsx
+<Calendar
+  classNames={{
+    toolbar: "bg-slate-900 text-white",
+    event: "rounded-full",
+    dayCell: "data-[today]:bg-amber-50",
+  }}
+/>;
+```
+
+See the full list of [slots](/react/reference/classnames/). Elements expose `data-today`, `data-outside-month`, `data-dragging` and `data-all-day`, useful with `data-[…]:` variants.
+
+## Render props
+
+| Prop                 | Replaces                                                         |
+| -------------------- | ---------------------------------------------------------------- |
+| `renderEvent`        | The content of each event (keeps drag and accessibility).        |
+| `renderDayHeader`    | The header of each day.                                          |
+| `renderToolbar`      | The entire toolbar.                                              |
+| `renderEmpty`        | The agenda's empty state.                                        |
+| `renderEventPopover` | The popover content.                                             |
+| `renderEventForm`    | The create and edit form.                                        |
+
+```tsx
+<Calendar
+  renderEvent={({ event, view, timeLabel }) => (
+    <div className="flex gap-1">
+      <strong>{event.title}</strong>
+      {view !== "month" && <span>{timeLabel}</span>}
+    </div>
+  )}
+/>;
+```
+
+`renderEvent` only changes the content: the wrapper still handles click, keyboard, move and resize. Each context includes helpers, for example `actions.update` and `actions.remove` in `renderEvent`.
+
+## Custom form
+
+```tsx
+<Calendar
+  permissions={{ add: true, edit: true }}
+  renderEventForm={({ event, initial, calendars, resources, submit, cancel, remove }) => (
+    <MyDialog onClose={cancel}>
+      <MyForm
+        defaultValues={event ?? initial}
+        onSubmit={(values) => submit(values, { scope: "all" })}
+        onDelete={remove && (() => remove("all"))}
+      />
+    </MyDialog>
+  )}
+/>;
+```
+
+## Themes
+
+The demo examples remap CSS variables (`--calendar-surface`, etc.) to achieve a light and dark shadcn/ui theme without touching the component.
+
+### CSS variables
+
+The precompiled `styles.css` reads these variables (all optional), so you can theme it without Tailwind:
+
+| Variable | Default | Used for |
+| --- | --- | --- |
+| `--cal-accent` | `#2563eb` | Today, selected view, primary button |
+| `--cal-accent-hover` | `#1d4ed8` | Hover of accent elements |
+| `--cal-accent-ring` | `#3b82f6` | Focus rings, year-view dots |
+| `--cal-accent-soft` | `#eff6ff` | Drop target background |
+| `--cal-accent-soft-ring` | `#93c5fd` | Drop target outline |
+| `--cal-radius` | `0.375rem` | Buttons and inputs |
+
+```css
+[data-cal-root] {
+  --cal-accent: #16a34a;
+  --cal-accent-hover: #15803d;
+  --cal-radius: 0;
+}
+```
+
+## Wrapping the default form
+
+`DefaultEventForm` is the built-in form. Use it inside `renderEventForm` to add chrome or logic around it: `renderEventForm={(ctx) => <Frame><DefaultEventForm {...ctx} /></Frame>}`.
+
+## Animations
+
+`animated` (`true` by default) animates view changes, event appearance and dialogs. It respects `prefers-reduced-motion`. The keyframes ship with the component.
+
+## Live example: retro style with only `classNames`
+
+<Demo lang="en" name="retro" />

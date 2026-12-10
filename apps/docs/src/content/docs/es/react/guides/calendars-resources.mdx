@@ -1,0 +1,51 @@
+---
+
+title: Calendarios y recursos
+description: Capas de eventos y cronograma por recursos.
+---
+
+import Demo from "../../../../../components/live-demo.astro";
+
+## Calendarios (capas)
+
+Agrupa eventos en capas que se pueden mostrar u ocultar:
+
+```tsx
+<Calendar
+  calendars={[
+    { id: "work", label: "Trabajo", color: "#2563eb" },
+    { id: "home", label: "Personal", color: "#16a34a", visible: false },
+  ]}
+  defaultEvents={[{ id: "1", title: "Daily", start, end, calendarId: "work" }]}
+  onCalendarVisibilityChange={(id, visible) => save(id, visible)}
+/>;
+```
+
+Aparece una lista de casillas sobre la vista (`calendarList={false}` la oculta, por ejemplo si pintas tu propia barra lateral). El color de un evento es el suyo propio o, si no tiene, el de su calendario. El formulario incluye un selector de calendario.
+
+## Recursos y cronograma
+
+Con `resources` se activa la vista `timeline`: **un día, una fila por recurso y las horas como columnas**. Sirve para salas, personas, máquinas…
+
+```tsx
+<Calendar
+  resources={[
+    { id: "sala-1", title: "Sala Atlántico", subtitle: "12 personas", color: "#2563eb" },
+    { id: "sala-2", title: "Sala Cantábrico", subtitle: "6 personas" },
+  ]}
+  defaultView="timeline"
+  timelineHourWidth={96}
+  defaultEvents={[{ id: "1", title: "Daily", start, end, resourceId: "sala-1" }]}
+/>;
+```
+
+- Los eventos sin `resourceId` (o con uno desconocido) van a la fila **Sin asignar**.
+- Los eventos solapados se apilan en carriles.
+- Arrastrar un evento a otra fila cambia su `resourceId`; con teclado, **Alt + ↑/↓**.
+- Seleccionar un hueco en una fila entrega `resourceId` en `onSlotSelect` y lo propone en el formulario.
+- `timelineHourWidth` (por defecto 80) fija el ancho de cada hora; el área hace scroll horizontal.
+- Si pasas `views` explícitamente, incluye `"timeline"` para ofrecerla.
+
+## Ejemplo en vivo
+
+<Demo lang="es" name="resources" />

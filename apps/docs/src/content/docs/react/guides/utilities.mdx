@@ -1,0 +1,46 @@
+---
+title: Undo, print and mobile
+description: Change history, printing and adapting to small screens.
+---
+
+import Demo from "../../../../components/live-demo.astro";
+
+## Undo and redo
+
+```tsx
+<Calendar undoRedo />          // default history
+<Calendar undoRedo={50} />     // limit of 50 steps
+```
+
+Adds the ↶ / ↷ buttons to the toolbar and the shortcuts `Ctrl/Cmd + Z`, `Ctrl + Shift + Z` and `Ctrl + Y` (ignored inside text fields). Works in controlled and uncontrolled modes.
+
+## Imperative API
+
+```tsx
+const api = useRef<CalendarApi>(null);
+
+<Calendar apiRef={api} undoRedo printable />;
+
+api.current?.undo();
+api.current?.next();
+```
+
+See the [reference](/react/reference/api/).
+
+## Printing
+
+`printable` adds a **Print** button. When pressed, the calendar is isolated, scrollable areas are expanded, background colors are forced and the toolbar is hidden. You can also call `api.current?.print()`.
+
+## Mobile
+
+| Prop               | Description                                                                                                                                   |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `mobileView`       | View used on narrow screens (e.g. `"agenda"`). When the screen is wide again the previous one is restored. Only with the uncontrolled view.  |
+| `mobileBreakpoint` | Width in px below which the screen is considered mobile (640).                                                                                |
+| `swipeNavigation`  | Swiping horizontally changes the period (`true` by default). Not applied in the timeline.                                                     |
+
+On small screens, month events are shown as one-line chips with only the title, and the view buttons move to a second line.
+
+## Live example
+
+<Demo lang="en" name="default" />

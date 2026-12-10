@@ -1,0 +1,47 @@
+---
+
+title: Deshacer, imprimir y móvil
+description: Historial de cambios, impresión y adaptación a pantallas pequeñas.
+---
+
+import Demo from "../../../../../components/live-demo.astro";
+
+## Deshacer y rehacer
+
+```tsx
+<Calendar undoRedo />          // historial por defecto
+<Calendar undoRedo={50} />     // límite de 50 pasos
+```
+
+Añade los botones ↶ / ↷ a la barra y los atajos `Ctrl/Cmd + Z`, `Ctrl + Shift + Z` y `Ctrl + Y` (ignorados dentro de campos de texto). Funciona en modo controlado y no controlado.
+
+## API imperativa
+
+```tsx
+const api = useRef<CalendarApi>(null);
+
+<Calendar apiRef={api} undoRedo printable />;
+
+api.current?.undo();
+api.current?.next();
+```
+
+Consulta la [referencia](/es/react/reference/api/).
+
+## Impresión
+
+`printable` añade un botón **Imprimir**. Al pulsarlo se aíslan el calendario, se expanden las zonas con scroll, se fuerzan los colores de fondo y se oculta la barra de herramientas. También puedes llamar a `api.current?.print()`.
+
+## Móvil
+
+| Prop               | Descripción                                                                                                                                  |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `mobileView`       | Vista que se usa en pantallas estrechas (p. ej. `"agenda"`). Al volver a ser ancha se restaura la anterior. Solo con la vista no controlada. |
+| `mobileBreakpoint` | Ancho en px por debajo del cual se considera móvil (640).                                                                                    |
+| `swipeNavigation`  | Deslizar horizontalmente cambia de periodo (`true` por defecto). No se aplica en el cronograma.                                              |
+
+En pantallas pequeñas los eventos del mes se muestran como chips de una línea con solo el título, y los botones de vista pasan a una segunda línea.
+
+## Ejemplo en vivo
+
+<Demo lang="es" name="default" />

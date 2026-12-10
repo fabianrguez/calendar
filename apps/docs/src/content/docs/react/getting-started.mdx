@@ -1,0 +1,52 @@
+---
+title: Getting started
+description: A working calendar in a few lines.
+---
+
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+
+<Tabs>
+  <TabItem label="Uncontrolled">
+
+```tsx
+import { Calendar, createWebStorage } from "@fabianrguez/calendar-react";
+
+export function App() {
+  return (
+    <Calendar
+      defaultEvents={events}
+      storage={createWebStorage("my-calendar")}
+      editable
+    />
+  );
+}
+```
+
+  </TabItem>
+  <TabItem label="Controlled">
+
+```tsx
+import { Calendar, type CalendarEvent } from "@fabianrguez/calendar-react";
+import { useState } from "react";
+
+export function App() {
+  const [events, setEvents] = useState<CalendarEvent[]>([]);
+
+  return <Calendar events={events} onChange={setEvents} editable />;
+}
+```
+
+  </TabItem>
+</Tabs>
+
+:::note
+`editable` (or `permissions={{ add, edit, remove }}`) is off by default: the calendar is read-only until you enable them.
+:::
+
+## Height
+
+The component takes the width of its container. Give it a height with `className`; the week and day views can also use `timeGridHeight`:
+
+```tsx
+<Calendar className="h-[700px]" defaultEvents={events} />
+```

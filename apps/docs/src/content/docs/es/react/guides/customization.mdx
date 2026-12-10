@@ -1,0 +1,101 @@
+---
+
+title: Personalización
+description: classNames, render props, variables CSS y animaciones.
+---
+
+import Demo from "../../../../../components/live-demo.astro";
+
+## classNames
+
+Cada parte del calendario es un _slot_. Tus clases se fusionan con `tailwind-merge` y **ganan** sobre las por defecto:
+
+```tsx
+<Calendar
+  classNames={{
+    toolbar: "bg-slate-900 text-white",
+    event: "rounded-full",
+    dayCell: "data-[today]:bg-amber-50",
+  }}
+/>;
+```
+
+Consulta la lista completa de [slots](/es/react/reference/classnames/). Los elementos exponen `data-today`, `data-outside-month`, `data-dragging` y `data-all-day`, útiles con variantes `data-[…]:`.
+
+## Render props
+
+| Prop                 | Reemplaza                                                        |
+| -------------------- | ---------------------------------------------------------------- |
+| `renderEvent`        | El contenido de cada evento (mantiene arrastre y accesibilidad). |
+| `renderDayHeader`    | La cabecera de cada día.                                         |
+| `renderToolbar`      | La barra de herramientas completa.                               |
+| `renderEmpty`        | El estado vacío de la agenda.                                    |
+| `renderEventPopover` | El contenido del popover.                                        |
+| `renderEventForm`    | El formulario de alta y edición.                                 |
+
+```tsx
+<Calendar
+  renderEvent={({ event, view, timeLabel }) => (
+    <div className="flex gap-1">
+      <strong>{event.title}</strong>
+      {view !== "month" && <span>{timeLabel}</span>}
+    </div>
+  )}
+/>;
+```
+
+`renderEvent` solo cambia el contenido: el envoltorio sigue gestionando clic, teclado, mover y redimensionar. Cada contexto incluye utilidades, por ejemplo `actions.update` y `actions.remove` en `renderEvent`.
+
+## Formulario propio
+
+```tsx
+<Calendar
+  permissions={{ add: true, edit: true }}
+  renderEventForm={({ event, initial, calendars, resources, submit, cancel, remove }) => (
+    <MyDialog onClose={cancel}>
+      <MyForm
+        defaultValues={event ?? initial}
+        onSubmit={(values) => submit(values, { scope: "all" })}
+        onDelete={remove && (() => remove("all"))}
+      />
+    </MyDialog>
+  )}
+/>;
+```
+
+## Temas
+
+Los ejemplos de la demo remapean variables CSS (`--calendar-surface`, etc.) para conseguir un tema shadcn/ui claro y oscuro sin tocar el componente.
+
+### Variables CSS
+
+El `styles.css` precompilado lee estas variables (todas opcionales), así que puedes tematizarlo sin Tailwind:
+
+| Variable | Por defecto | Se usa en |
+| --- | --- | --- |
+| `--cal-accent` | `#2563eb` | Hoy, vista activa, botón principal |
+| `--cal-accent-hover` | `#1d4ed8` | Hover de elementos con acento |
+| `--cal-accent-ring` | `#3b82f6` | Anillos de foco, puntos de la vista anual |
+| `--cal-accent-soft` | `#eff6ff` | Fondo del destino de un arrastre |
+| `--cal-accent-soft-ring` | `#93c5fd` | Contorno del destino de un arrastre |
+| `--cal-radius` | `0.375rem` | Botones e inputs |
+
+```css
+[data-cal-root] {
+  --cal-accent: #16a34a;
+  --cal-accent-hover: #15803d;
+  --cal-radius: 0;
+}
+```
+
+## Envolver el formulario por defecto
+
+`DefaultEventForm` es el formulario integrado. Úsalo dentro de `renderEventForm` para añadir marco o lógica a su alrededor: `renderEventForm={(ctx) => <Marco><DefaultEventForm {...ctx} /></Marco>}`.
+
+## Animaciones
+
+`animated` (por defecto `true`) anima el cambio de vista, la aparición de eventos y los diálogos. Respeta `prefers-reduced-motion`. Los keyframes viajan con el componente.
+
+## Ejemplo en vivo: estilo retro solo con `classNames`
+
+<Demo lang="es" name="retro" />

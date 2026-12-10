@@ -1,0 +1,109 @@
+---
+
+title: Vistas y navegación
+description: Vistas disponibles, horario laboral y salto directo a una fecha.
+---
+
+import Demo from "../../../../../components/live-demo.astro";
+
+## Vistas
+
+| Vista      | Descripción                                                         |
+| ---------- | ------------------------------------------------------------------- |
+| `month`    | Cuadrícula mensual con barras multidía.                             |
+| `week`     | Rejilla horaria de 7 días.                                          |
+| `day`      | Rejilla horaria de un día.                                          |
+| `agenda`   | Lista de los próximos `agendaDays` días.                            |
+| `days`     | N días desde la fecha actual (`dayCount`, por defecto 3). Opcional. |
+| `year`     | Doce mini meses. Opcional.                                          |
+| `timeline` | Un día con una fila por recurso. Aparece al pasar `resources`.      |
+
+Por defecto se ofrecen `month`, `week`, `day` y `agenda`. Elige las vistas con `views`:
+
+```tsx
+<Calendar views={["month", "week", "days", "year"]} defaultView="week" />;
+```
+
+La vista y la fecha pueden ser controladas (`view` / `date`) o no (`defaultView` / `defaultDate`), con `onViewChange` y `onDateChange`.
+
+## Vistas propias
+
+Añade tu propia vista con `customViews` (por id) e incluye su id en `views`. Defines qué muestra (`range`), cómo navega (`navigate`), un `title` opcional y qué renderiza:
+
+```tsx
+import { addDays, Calendar, type CustomView, startOfWeek } from "@fabianrguez/calendar-react";
+
+const board: CustomView = {
+  label: "Tablero",
+  range: (date, { weekStartsOn }) => {
+    const start = startOfWeek(date, weekStartsOn);
+
+    return { start, end: addDays(start, 7) };
+  },
+  navigate: (date, direction) => addDays(date, 7 * direction),
+  render: ({ events, range, colorOf, clickEvent, selectSlot }) => (
+    <ul>
+      {events.map((e) => (
+        <li key={e.id} onClick={(ev) => clickEvent(e, ev.currentTarget)}>
+          {e.title}
+        </li>
+      ))}
+    </ul>
+  ),
+};
+
+<Calendar customViews={{ board }} views={["month", "board"]} defaultView="board" />;
+```
+
+La barra, `onRangeChange`, la expansión de recurrencias, los calendarios ocultos, `view` / `onViewChange` y el gesto de deslizar funcionan igual que con las vistas integradas. `render` recibe `events` (recurrencias expandidas, solo las que solapan con `range`), `range`, `date`, `locale`, `weekStartsOn`, `labels`, `classNames`, `colorOf`, `setDate`, `setView`, `clickEvent` (abre el popover o el formulario) y `selectSlot` (inicia el flujo de nuevo evento). Las vistas propias no incluyen arrastrar y soltar.
+
+<Demo lang="es" name="customview" />
+
+## Rango visible
+
+`onRangeChange({ start, end, view })` se dispara cuando cambia el rango visible (`end` exclusivo). Úsalo para pedir eventos por rango con cualquier librería de datos (TanStack Query, SWR…) y pasarlos por `events`:
+
+```tsx
+const [range, setRange] = useState<{ start: Date; end: Date }>();
+const { data = [] } = useQuery({
+  queryKey: ["events", range],
+  queryFn: () => fetchEvents(range!),
+  enabled: !!range,
+});
+
+<Calendar events={data} onRangeChange={setRange} />;
+```
+
+## Navegación directa
+
+Pulsar el título de la barra de herramientas abre un selector para saltar a cualquier **año, mes, semana ISO o fecha**. Se desactiva con `datePicker={false}`. En barras propias basta con llamar a `setDate`; `dateOfWeek(year, week)` está exportado.
+
+## Horario laboral
+
+```tsx
+<Calendar
+  businessHours={[
+    { daysOfWeek: [1, 2, 3, 4], startTime: "09:00", endTime: "18:00" },
+    { daysOfWeek: [5], startTime: "09:00", endTime: "14:00" },
+  ]}
+  constrainToBusinessHours
+/>;
+```
+
+`businessHours={true}` equivale a lunes–viernes de 9 a 17. El tiempo cerrado se sombrea (`classNames.nonBusinessHours`; en el mes, las celdas llevan `data-non-business`). `constrainToBusinessHours` rechaza selecciones, movimientos y redimensionados fuera del horario.
+
+## Ocultar días
+
+`weekends={false}` o `hiddenDays={[0, 6]}` ocultan días de la semana. `weekNumbers` muestra las semanas ISO.
+
+## Cuadrícula horaria
+
+`dayStartHour`, `dayEndHour`, `hourHeight`, `slotMinutes`, `scrollToHour` y `timeGridHeight` ajustan las vistas de semana y día. `maxEventsPerDay` limita los eventos visibles en una celda del mes; el resto va a «+N más» (`moreLinkAction`: `"popover"` o `"day"`).
+
+## Popover de evento
+
+`popover` abre un popover con detalle (Editar / Borrar) al pulsar un evento. Se reemplaza con `renderEventPopover`.
+
+## Ejemplo en vivo
+
+<Demo lang="es" name="business" />
