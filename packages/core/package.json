@@ -1,9 +1,9 @@
 {
   "name": "@fabianrguez/calendar-core",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Framework-agnostic event calendar state, date logic and layout",
   "license": "MIT",
-  "author": "Fabi\u00e1n Rodr\u00edguez",
+  "author": "Fabián Rodríguez",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/fabianrguez/calendar.git",
